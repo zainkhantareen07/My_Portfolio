@@ -831,3 +831,48 @@ main,
         display: none;
     }
 }
+
+/* ===== SMALLER CONTACT CARDS ===== */
+
+.social-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.social-contact-card {
+  padding: 16px 12px;
+  min-height: 125px;
+  gap: 6px;
+  border-radius: 12px;
+}
+
+.social-contact-card img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.social-contact-card span {
+  font-size: 14px;
+}
+
+.social-contact-card small {
+  font-size: 11px;
+}
+
+.fiverr-icon {
+  font-size: 22px;
+}
+
+@media (max-width: 480px) {
+  .social-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .social-contact-card {
+    padding: 12px 8px;
+    min-height: 110px;
+  }
+}
