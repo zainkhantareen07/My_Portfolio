@@ -789,7 +789,7 @@ summary:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
-/* ===== LIVE AI & ROBOTICS BACKGROUND ===== */
+/* ===== LIVE AI BACKGROUND ===== */
 
 #tech-background {
     position: fixed;
@@ -798,21 +798,34 @@ summary:focus-visible {
     height: 100%;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.75;
+    opacity: 0.8;
 }
 
-/* Keep website content above the animation */
-body > *:not(#tech-background) {
+/* Keep the website above the background */
+.site-header {
+    position: sticky;
+    z-index: 1000;
+}
+
+main,
+.site-footer {
     position: relative;
     z-index: 1;
 }
 
-/* Subtle glowing technology atmosphere */
-body {
-    background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+/* Allow animation to show through section backgrounds */
+.hero {
+    background: transparent;
 }
 
-/* Respect reduced-motion accessibility settings */
+.section-light {
+    background: rgba(244, 246, 251, 0.88);
+}
+
+.contact-section {
+    background: rgba(11, 18, 32, 0.85);
+}
+
 @media (prefers-reduced-motion: reduce) {
     #tech-background {
         display: none;
