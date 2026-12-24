@@ -1,12 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <title>Zain Khan Tareen — Portfolio</title>
-  <link rel="stylesheet" href="pages/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Zain Khan Tareen is a Frontend Web Developer specializing in responsive websites using HTML, CSS, JavaScript, PHP and MySQL.">
+
+  <title>Zain Khan Tareen | Frontend Web Developer</title>
+
+  <link rel="stylesheet" href="pages/style.css">
   <link rel="shortcut icon" href="media/icon.jpeg" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -14,12 +21,14 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-container">
+
       <div class="nav-left">
-        <img src="media/zain.jpg" alt="logo" class="logo">
+        <img src="media/zain.jpg" alt="Zain Khan Tareen" class="logo">
       </div>
 
       <ul class="nav-menu">
         <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="pages/curriculum-vitae.html">Curriculum Vitae</a></li>
         <li><a href="pages/feedback.html">Feedback</a></li>
         <li><a href="pages/help.html">Help</a></li>
@@ -27,79 +36,150 @@
       </ul>
 
       <div class="nav-right">
-        <a href="myresume/zainresume.pdf" class="btn" target="_blank">Resume</a>
+        <a href="myresume/zainresume.pdf" class="btn" target="_blank" rel="noopener noreferrer">
+          View Resume
+        </a>
 
-        <!-- hamburger for mobile -->
-        <button id="mobile-menu" class="menu-toggle" aria-label="Toggle menu">
+        <button id="mobile-menu" class="menu-toggle"
+          aria-label="Toggle menu" aria-expanded="false">
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
         </button>
       </div>
+
     </div>
   </nav>
 
-<!-- ===== HERO SECTION ===== -->
-<div class="hero" id="home">
-  <div class="content">
-    <span class="title">WELCOME TO MY PORTFOLIO</span>
-    <h1>Hello, I’m <span>Zain Khan Tareen</span></h1>
-    <p>
-      🎓 Software Engineering Student | BUITEMS Quetta <br>
-      👨‍💻 Passionate about coding, technology, and innovation <br>
-      📍 Quetta | Age: 20 <br><br>
-      Welcome to my portfolio! I'm currently pursuing a Bachelor's in Software Engineering at BUITEMS Quetta, with a strong interest in
-      software development, problem-solving, and emerging technologies. I enjoy building creative tech solutions and
-      learning new tools and frameworks that can make a real-world impact.
-    </p>
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="content">
 
-    <h3>💡 Areas of Interest:</h3>
-    <ul>
-      <li>Web & App Development</li>
-      <li>AI & Machine Learning</li>
-      <li>UI/UX Design</li>
-      <li>Cybersecurity</li>
-      <li>Cloud Computing</li>
-      <li>Computer Networks</li>
-      <li>Open Source Contribution</li>
-    </ul><br>
+      <span class="title">FRONTEND WEB DEVELOPER</span>
 
-    🚀 Always open to collaboration, internships, and new learning opportunities. Let’s connect and grow together in
-    tech!<br><br>
-    <a href="myresume/zainresume.pdf" class="btn" target="_blank">Open My CV</a>
-  </div>
-</div>
+      <h1>
+        Hi, I'm <span>Zain Khan Tareen</span>
+      </h1>
 
-  <!-- ===== JAVASCRIPT ===== -->
+      <h2>Building Modern & Responsive Websites</h2>
+
+      <p>
+        I develop clean, modern and user-friendly websites using
+        HTML, CSS and JavaScript. I also work with PHP and MySQL
+        to build dynamic web applications.
+
+        <br><br>
+
+        My focus is on responsive design, organized code,
+        functionality and creating websites that provide
+        a great user experience.
+      </p>
+
+      <h3>My Technical Skills</h3>
+
+      <ul>
+        <li>HTML5 & CSS3</li>
+        <li>JavaScript</li>
+        <li>Responsive Web Design</li>
+        <li>PHP & MySQL</li>
+        <li>Git & GitHub</li>
+      </ul>
+
+      <br>
+
+      <p>
+        Software Engineering student at BUITEMS, Quetta,
+        passionate about web development and building practical
+        software solutions.
+      </p>
+
+      <br>
+
+      <a href="https://www.fiverr.com/zainkhantareen0"
+        class="btn" target="_blank" rel="noopener noreferrer">
+        Hire Me on Fiverr
+      </a>
+
+      <a href="#about" class="btn">
+        About Me
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="hero">
+    <div class="content">
+
+      <h2>About Me</h2>
+
+      <p>
+        I'm a Software Engineering student at BUITEMS, Quetta,
+        with a strong interest in frontend web development.
+
+        I enjoy turning ideas into functional websites,
+        improving existing interfaces and writing organized,
+        maintainable code.
+
+        I'm continuously developing my technical skills
+        through practical projects and hands-on learning.
+      </p>
+
+      <h3>What I Can Help With</h3>
+
+      <ul>
+        <li>Responsive Website Development</li>
+        <li>Website Design and Redesign</li>
+        <li>HTML, CSS and JavaScript Development</li>
+        <li>Frontend Improvements and Bug Fixing</li>
+        <li>PHP and MySQL Integration</li>
+      </ul>
+
+      <br>
+
+      <a href="pages/contact.html" class="btn">
+        Contact Me
+      </a>
+
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT -->
   <script>
-  // Mobile Menu (Navbar)
-  document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.getElementById("mobile-menu");
-    const navMenu = document.querySelector(".nav-menu");
+    document.addEventListener("DOMContentLoaded", () => {
 
-    if (!toggle || !navMenu) return;
+      const toggle = document.getElementById("mobile-menu");
+      const navMenu = document.querySelector(".nav-menu");
 
-    toggle.addEventListener("click", () => {
-      navMenu.classList.toggle("active");
-      toggle.classList.toggle("open");
-    });
+      if (!toggle || !navMenu) return;
 
-    navMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        if (navMenu.classList.contains("active")) {
+      toggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        toggle.classList.toggle("open");
+
+        toggle.setAttribute(
+          "aria-expanded",
+          navMenu.classList.contains("active")
+        );
+      });
+
+      navMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
           navMenu.classList.remove("active");
           toggle.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
+          navMenu.classList.remove("active");
+          toggle.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
         }
       });
-    });
 
-    document.addEventListener("click", (e) => {
-      if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
-        navMenu.classList.remove("active");
-          toggle.classList.remove("open");
-      }
     });
-  });
   </script>
 
 </body>
