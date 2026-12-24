@@ -28,6 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
+  min-height: 100vh;
 }
 
 a {
@@ -53,10 +54,55 @@ button {
   scroll-margin-top: 75px;
 }
 
-.section-light {
-  background: var(--surface-light);
-  color: var(--dark-text);
+/* =========================================
+   AI BACKGROUND - IMPORTANT
+========================================= */
+
+/* Canvas stays behind all website content */
+#tech-background {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
 }
+
+/* Main content stays above the canvas */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header stays above everything */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* =========================================
+   LIGHT SECTIONS
+========================================= */
+
+.section-light {
+  position: relative;
+  background: rgba(244, 246, 251, 0.68) !important;
+  color: var(--dark-text);
+  isolation: isolate;
+}
+
+.section-light .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
 
 .section-title {
   font-size: clamp(2rem, 4vw, 2.8rem);
@@ -84,21 +130,18 @@ button {
 
 /* NAVIGATION */
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(11, 18, 32, 0.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-}
-
 .navbar {
   min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.site-header {
+  background: rgba(11, 18, 32, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
 }
 
 .brand {
@@ -201,9 +244,7 @@ button {
   min-height: 650px;
   display: flex;
   align-items: center;
-  background:
-    radial-gradient(circle at 80% 35%, rgba(85, 214, 190, 0.12), transparent 30%),
-    var(--bg);
+  background: transparent !important;
 }
 
 .hero-grid {
@@ -494,27 +535,27 @@ button {
 .contact-section {
   background:
     radial-gradient(circle at 80% 20%, rgba(85, 214, 190, 0.1), transparent 30%),
-    var(--bg);
+    rgba(11, 18, 32, 0.94) !important;
 }
 
 .social-contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
   margin-top: 35px;
 }
 
 .social-contact-card {
-  min-height: 155px;
-  padding: 22px 15px;
+  min-height: 125px;
+  padding: 16px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 12px;
   text-align: center;
   transition: 0.25s ease;
 }
@@ -527,19 +568,20 @@ button {
 
 .social-contact-card img,
 .fiverr-icon {
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
 .social-contact-card span:not(.fiverr-icon) {
   color: var(--text);
+  font-size: 14px;
   font-weight: 700;
 }
 
 .social-contact-card small {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 11px;
 }
 
 .fiverr-icon {
@@ -549,7 +591,7 @@ button {
   color: #07151a;
   background: var(--accent);
   border-radius: 9px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
 }
 
@@ -747,12 +789,13 @@ button {
   }
 
   .social-contact-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .social-contact-card {
-    min-height: 140px;
+    padding: 12px 8px;
+    min-height: 110px;
   }
 
   .footer-inner {
@@ -788,124 +831,4 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-/* ===== LIVE AI BACKGROUND ===== */
-
-#tech-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.8;
-}
-
-/* Keep the website above the background */
-.site-header {
-    position: sticky;
-    z-index: 1000;
-}
-
-main,
-.site-footer {
-    position: relative;
-    z-index: 1;
-}
-
-/* Allow animation to show through section backgrounds */
-.hero {
-    background: transparent;
-}
-
-.section-light {
-    background: rgba(244, 246, 251, 0.88);
-}
-
-.contact-section {
-    background: rgba(11, 18, 32, 0.85);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #tech-background {
-        display: none;
-    }
-}
-
-/* ===== SMALLER CONTACT CARDS ===== */
-
-.social-contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 14px;
-}
-
-.social-contact-card {
-  padding: 16px 12px;
-  min-height: 125px;
-  gap: 6px;
-  border-radius: 12px;
-}
-
-.social-contact-card img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
-.social-contact-card span {
-  font-size: 14px;
-}
-
-.social-contact-card small {
-  font-size: 11px;
-}
-
-.fiverr-icon {
-  font-size: 22px;
-}
-
-@media (max-width: 480px) {
-  .social-contact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .social-contact-card {
-    padding: 12px 8px;
-    min-height: 110px;
-  }
-}
-
-/* =========================================
-   AI ANIMATION VISIBILITY ON WHITE SECTIONS
-========================================= */
-
-#tech-background {
-    opacity: 1 !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-}
-
-main,
-main section {
-    position: relative;
-    z-index: 1;
-}
-
-/* Make white sections slightly transparent */
-.section-light {
-    background: rgba(244, 246, 251, 0.68) !important;
-    position: relative;
-}
-
-/* Keep content readable above animation */
-.section-light .container {
-    position: relative;
-    z-index: 2;
-}
-
-/* Keep dark contact section */
-.contact-section {
-    background: rgba(11, 18, 32, 0.85) !important;
 }
