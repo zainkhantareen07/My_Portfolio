@@ -876,3 +876,36 @@ main,
     min-height: 110px;
   }
 }
+
+/* =========================================
+   AI ANIMATION VISIBILITY ON WHITE SECTIONS
+========================================= */
+
+#tech-background {
+    opacity: 1 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+main,
+main section {
+    position: relative;
+    z-index: 1;
+}
+
+/* Make white sections slightly transparent */
+.section-light {
+    background: rgba(244, 246, 251, 0.68) !important;
+    position: relative;
+}
+
+/* Keep content readable above animation */
+.section-light .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep dark contact section */
+.contact-section {
+    background: rgba(11, 18, 32, 0.85) !important;
+}
